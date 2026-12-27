@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — Sunrise Haven Lodges, Mumbwa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Sunrise Haven Lodges Home">
+        <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="24" cy="24" r="14" fill="#D97706" />
+          <path d="M6 48L24 22L36 38L44 28L58 48H6Z" fill="#111111" />
+          <path d="M22 48L32 36L42 48H22Z" fill="#FAF8F5" />
+          <rect x="6" y="48" width="52" height="3" fill="#111111" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Sunrise Haven Lodges</span>
+          <span class="brand-tagline">A Safe and Peaceful Place</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#rooms">Rooms</a></li>
+          <li><a href="dining.html">Dining</a></li>
+          <li><a href="gallery.html" class="active" aria-current="page">Gallery</a></li>
+          <li><a href="index.html#events">Events</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn-primary nav-cta" href="https://wa.me/+260571158804?text=Hello%20Sunrise%20Haven%20Lodges%2C%20I%20would%20like%20to%20make%20a%20booking." target="_blank" rel="noopener">
+        Book on WhatsApp
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE HERO -->
+    <section class="hero hero-media">
+      <div class="hero-bg img-frame" data-label="Lodge Hero Photo" data-path="images/hero-lodge.jpg (1920x1080)">
+        <img src="images/Gallery/menu/swimming.jpg" alt="Sunrise Haven Lodges exterior and landscaped gardens in Mumbwa" />
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+     <div class="container hero-grid">
+       <div class="container">
+        <span class="eyebrow">Photo Gallery</span>
+        <h1>Inside Sunrise Haven</h1>
+        <p class="hero-lead">
+          Take a closer look at our air-conditioned rooms, landscaped gardens, swimming pool, restaurant, and event spaces off Old Kabwe Road in Mumbwa.
+        </p>
+      </div>
+    </section>
+
+    <!-- FILTERABLE GALLERY -->
+    <section>
+      <div class="container">
+        <div class="filter-bar" role="tablist" aria-label="Filter gallery photos" data-filter-group="galleryGrid">
+          <button class="filter-btn active" type="button" data-filter="all">All Photos</button>
+          <button class="filter-btn" type="button" data-filter="rooms">Rooms</button>
+          <button class="filter-btn" type="button" data-filter="grounds">Pool &amp; Gardens</button>
+          <button class="filter-btn" type="button" data-filter="dining">Dining &amp; Bar</button>
+          <button class="filter-btn" type="button" data-filter="events">Events</button>
+        </div>
+
+        <div class="grid-3 gallery-grid" id="galleryGrid">
+          <figure class="gallery-card" data-category="grounds" data-caption="Main Lodge Exterior & Entrance — Off Old Kabwe Road, Mumbwa" data-tag="Pool & Gardens" tabindex="0">
+            <div class="img-frame ratio-4-3" data-label="Lodge Exterior" data-path="images/gallery-exterior.jpg">
+              <img src="images/Gallery/outdoors/Gemini_Generated_Image (1).jpeg" alt="Main exterior view of Sunrise Haven Lodges" loading="lazy" />
+            </div>
+            <figcaption>
+              <strong>Main Exterior &amp; Grounds</strong>
+              <span>Pool &amp; Gardens</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="grounds" data-caption="Swimming Pool with Adult & Kids Areas" data-tag="Pool & Gardens" tabindex="0">
+            <div class="img-frame ratio-4-3" data-label="Swimming Pool" data-path="images/gallery-pool.jpg">
+              <img src="images/Gallery/outdoors/pool4.jpg" alt="Swimming pool at Sunrise Haven Lodges" loading="lazy" />
+            </div>
+            <figcaption>
+              <strong>Swimming Pool</strong>
+              <span>Pool &amp; Gardens</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="grounds" data-caption="Manicured Landscaped Gardens & Outdoor Seating" data-tag="Pool & Gardens" tabindex="0">
+            <div class="img-frame ratio-4-3" data-label="Landscaped Gardens" data-path="images/gallery-garden.jpg">
+              <img src="images/Gallery/outdoors/Outdoor.jpg" alt="Landscaped gardens and shaded seating" loading="lazy" />
+            </div>
+            <figcaption>
+              <strong>Landscaped Gardens</strong>
+              <span>Pool &amp; Gardens</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="rooms" data-caption="Air-Conditioned Standard Room with Tea & Coffee Facilities" data-tag="Rooms" tabindex="0">
+            <div class="img-frame ratio-4-3" data-label="Standard Room" data-path="images/gallery-room.jpg">
+              <img src="images/Gallery/room/Bed.jpg" alt="Standard guest room interior" loading="lazy" />
+            </div>
+            <figcaption>
+              <strong>Standard Guest Room</strong>
+              <span>Rooms</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="rooms" data-caption="Quiet Bedroom Setup for Business & Family Stays" data-tag="Rooms" tabindex="0">
+            <div class="img-frame ratio-4-3" data-label="Garden-View Room" data-path="images/room-garden.jpg">
+              <img src="images/Gallery/menu/room.jpg" alt="Garden access guest room" loading="lazy" />
+            </div>
+            <figcaption>
+              <strong>Standard Guest Room</strong>
+              <span>Rooms</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="dining" data-caption="Indoor Restaurant & Freshly Prepared Meals" data-tag="Dining & Bar" tabindex="0">
+            <div class="img-frame ratio-4-3" data-label="Restaurant Dining" data-path="images/gallery-dining.jpg">
+              <img src="images/Gallery/menu/gallery.jpg" alt="Dine-in restaurant at Sunrise Haven Lodges" loading="lazy" />
+            </div>
+            <figcaption>
+              <strong>Restaurant Dining</strong>
+              <span>Dining &amp; Bar</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="dining" data-caption="Poolside Bar & Evening Refreshments" data-tag="Dining & Bar" tabindex="0">
+            <div class="img-frame ratio-4-3" data-label="Poolside Bar" data-path="images/gallery-bar.jpg">
+              <img src="images/Gallery/menu/pool2.jpeg" alt="Poolside bar and drinks area" loading="lazy" />
+            </div>
+            <figcaption>
+              <strong>Weddings &amp; Events</strong>
+              <span>Events</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="events" data-caption="Wedding Reception & Kitchen Party Venue" data-tag="Events" tabindex="0">
+            <div class="img-frame ratio-4-3" data-label="Wedding Setup" data-path="images/gallery-wedding.jpg">
+              <img src="images/Gallery/outdoors/gathering.jpg" alt="Wedding and kitchen party decor setup" loading="lazy" />
+            </div>
+            <figcaption>
+              <strong>Weddings &amp; Parties</strong>
+              <span>Events</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="events" data-caption="Conference & Workshop Setup in Mumbwa" data-tag="Events" tabindex="0">
+            <div class="img-frame ratio-4-3" data-label="Conference Hall" data-path="images/gallery-conference.jpg">
+              <img src="images/Gallery/confrence/conn.jpg" alt="Conference and training hall setup" loading="lazy" />
+            </div>
+            <figcaption>
+              <strong>Conferences &amp; Meetings</strong>
+              <span>Events</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA STRIP -->
+    <section class="section-dark">
+      <div class="container callout-bar" style="margin-top: 0;">
+        <div class="callout-text">
+          <span class="eyebrow">Plan Your Visit</span>
+          <p>Ready to experience Sunrise Haven Lodges in person? Check current room availability or book a venue tour directly via WhatsApp.</p>
+        </div>
+        <div class="callout-actions">
+          <a class="btn btn-outline" href="dining.html">View Dining Menu</a>
+          <a class="btn btn-primary" href="https://wa.me/260950352701?text=Hello%20Sunrise%20Haven%20Lodges%2C%20I%20would%20like%20to%20book%20a%20stay%20or%20tour." target="_blank" rel="noopener">
+            Book on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX VIEWER (NO STOCK ICONS) -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <div class="lightbox-backdrop" data-close="true"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-top">
+        <span class="eyebrow" id="lightboxTag" style="margin-bottom: 0;">Gallery</span>
+        <button class="btn btn-outline btn-sm" id="lightboxClose" type="button">Close</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightboxImg" src="" alt="" />
+        <p class="lightbox-placeholder-msg" id="lightboxPlaceholder" hidden>
+          Add your lodge photo at <strong id="lightboxPath"></strong> to preview it full size.
+        </p>
+      </div>
+      <div class="lightbox-bottom">
+        <p id="lightboxCaption"></p>
+        <div class="lightbox-controls">
+          <button class="btn btn-outline btn-sm" id="lightboxPrev" type="button">Previous</button>
+          <button class="btn btn-primary btn-sm" id="lightboxNext" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Sunrise Haven Lodges &mdash; A Safe and Peaceful Place.</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="dining.html">Dining &amp; Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

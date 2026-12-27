@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111111" />
+  <meta name="description" content="Explore the menu, poolside bar, dine-in, takeout, and local delivery options at Sunrise Haven Lodges off Old Kabwe Road in Mumbwa, Zambia." />
+  <title>Dining, Menu &amp; Delivery — Sunrise Haven Lodges</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Sunrise Haven Lodges Home">
+        <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="24" cy="24" r="14" fill="#D97706" />
+          <path d="M6 48L24 22L36 38L44 28L58 48H6Z" fill="#111111" />
+          <path d="M22 48L32 36L42 48H22Z" fill="#FAF8F5" />
+          <rect x="6" y="48" width="52" height="3" fill="#111111" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Sunrise Haven Lodges</span>
+          <span class="brand-tagline">A Safe and Peaceful Place</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#rooms">Rooms</a></li>
+          <li><a href="dining.html" class="active" aria-current="page">Dining</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="index.html#events">Events</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Visible on desktop only (hidden on mobile via styles.css) -->
+      <div class="header-actions">
+        <button class="btn btn-primary header-cart cart-trigger" type="button" data-open-cart aria-controls="cartDrawer" aria-expanded="false" aria-label="Open cart">
+          <svg class="cart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 4H5.2L7.7 14.5H18.2L20.8 7H5.9" />
+            <circle cx="9.2" cy="19" r="1.5" />
+            <circle cx="17.2" cy="19" r="1.5" />
+          </svg>
+          <span class="cart-badge cart-count">0</span>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE HERO -->
+    <section class="hero hero-media">
+      <div class="hero-bg img-frame" data-label="Lodge Hero Photo" data-path="images/hero-lodge.jpg (1920x1080)">
+        <img src="images/Gallery/Hero2.jpeg" alt="Sunrise Haven Lodges exterior and landscaped gardens in Mumbwa" />
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+     <div class="container hero-grid"> 
+        <div class="container">
+          <span class="eyebrow">Restaurant &amp; Poolside Bar</span>
+          <h1>Dining, Menu &amp; Delivery</h1>
+          <p class="hero-lead">
+            Freshly cooked meals for dine-in, takeout, and local delivery in Mumbwa—plus refreshing drinks served right by the pool.
+         </p>
+        </div>
+     </div>
+    </section>
+
+    <!-- DELIVERY & PRE-ORDER INFO STRIP -->
+    <section class="info-strip-section">
+      <div class="container">
+        <div class="info-strip">
+          <div class="strip-item">
+            <span>Call to Pre-Order / Delivery</span>
+            <a href="tel:+260763555221">+260 763 555 221</a>
+          </div>
+          <div class="strip-item">
+            <span>WhatsApp Food Orders</span>
+            <a href="https://wa.me/260571158804?text=Hello%20Sunrise%20Haven%20Lodges%2C%20I%20would%20like%20to%20place%20a%20food%20order." target="_blank" rel="noopener">+260 571 158 804</a>
+          </div>
+          <div class="strip-item">
+            <span>Service Options</span>
+            <strong>Dine-In &bull; Takeout &bull; Delivery</strong>
+          </div>
+          <div class="strip-item">
+            <span>Prep Time Note</span>
+            <strong>Call ahead for faster service</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE MENU SECTION (loaded from Supabase) -->
+    <section id="menu">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <span class="eyebrow">Kitchen Menu</span>
+            <h2>Meals &amp; Refreshments</h2>
+            <p>
+              Tap <strong>Add to Order</strong> on any dish, then tap the cart icon to adjust quantities, see your total, and send your order straight to our kitchen on WhatsApp.
+            </p>
+          </div>
+          <button class="btn btn-outline cart-trigger" type="button" data-open-cart aria-controls="cartDrawer" aria-expanded="false" aria-label="Open cart">
+            <svg class="cart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 4H5.2L7.7 14.5H18.2L20.8 7H5.9" />
+              <circle cx="9.2" cy="19" r="1.5" />
+              <circle cx="17.2" cy="19" r="1.5" />
+            </svg>
+            <span class="cart-badge cart-count">0</span>
+          </button>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter menu categories" data-filter-group="menuGrid">
+          <button class="filter-btn active" type="button" data-filter="all">All Items</button>
+          <button class="filter-btn" type="button" data-filter="mains">Mains &amp; Grills</button>
+          <button class="filter-btn" type="button" data-filter="traditional">Traditional</button>
+          <button class="filter-btn" type="button" data-filter="snacks">Poolside &amp; Snacks</button>
+          <button class="filter-btn" type="button" data-filter="drinks">Drinks &amp; Bar</button>
+        </div>
+
+        <p id="menuStatus" class="menu-status" role="status" aria-live="polite">Loading menu...</p>
+        <div class="grid-3" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- DELIVERY, PRE-ORDER & PICKUP MAP -->
+    <section id="order" class="section-dark">
+      <div class="container contact-grid">
+        <div class="contact-left">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="eyebrow">How to Order</span>
+            <h2>Delivery &amp; Pre-Orders</h2>
+            <p>
+              Build your order using the menu above, then tap the cart icon to adjust quantities and send everything straight to our kitchen on WhatsApp. Final daily specials and delivery fees are confirmed before dispatch.
+            </p>
+          </div>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <span>Direct Order &amp; Delivery Phone</span>
+              <a href="tel:+260571158804">+260 571 158 804</a>
+            </div>
+            <div class="contact-item">
+              <span>WhatsApp Order Line</span>
+              <a href="https://wa.me/+260571158804?text=Hello%20Sunrise%20Haven%20Lodges%2C%20I%20would%20like%20to%20order%20food." target="_blank" rel="noopener">+260 571 158 804</a>
+            </div>
+            <div class="contact-item">
+              <span>Pickup &amp; Dine-In Location</span>
+              <p>Off Old Kabwe Road, Mumbwa <br />Central Province, Zambia</p>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-preview">
+              <iframe
+                src="https://maps.google.com/maps?q=Sunrise+Haven+Lodges,+Mumbwa,+Zambia&z=15&output=embed"
+                title="Google Map location for Sunrise Haven Lodges, Mumbwa"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+              <a
+                class="map-click-overlay"
+                href="https://www.google.com/maps/dir/?api=1&destination=Sunrise+Haven+Lodges,+Mumbwa,+Zambia"
+                target="_blank"
+                rel="noopener"
+                aria-label="Open Google Maps directions to Sunrise Haven Lodges"
+              >
+                <span class="map-badge">Tap to Open Directions</span>
+              </a>
+            </div>
+            <div class="map-footer">
+              <span class="map-caption">Pickup &amp; Dine-In &bull; Off Old Kabwe Road</span>
+        
+            </div>
+          </div>
+        </div>
+
+        <div class="order-summary-card">
+          <span class="eyebrow">Current Selection</span>
+          <h3>Ready to Check Out?</h3>
+          <p>
+            Open your side cart to add or remove items, enter your delivery area or pickup details, and send an itemized order via WhatsApp.
+          </p>
+          <div class="summary-stats">
+            <div class="summary-stat">
+              <span>Items Selected</span>
+              <strong class="cart-count">0</strong>
+            </div>
+            <div class="summary-stat">
+              <span>Estimated Total</span>
+              <strong class="cart-total-display">ZMW 0</strong>
+            </div>
+          </div>
+          <div class="panel-actions">
+            <button class="btn btn-primary cart-trigger" type="button" data-open-cart aria-controls="cartDrawer" aria-expanded="false" aria-label="Open cart">
+              <svg class="cart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 4H5.2L7.7 14.5H18.2L20.8 7H5.9" />
+                <circle cx="9.2" cy="19" r="1.5" />
+                <circle cx="17.2" cy="19" r="1.5" />
+              </svg>
+              <span class="cart-badge cart-count">0</span>
+            </button>
+            <a class="btn btn-outline" href="tel:+260763555221">Call Kitchen</a>
+          </div>
+          <div class="note-box">
+            <strong>Pre-order tip:</strong> Meals are prepared fresh. Ordering 30–45 minutes before you plan to eat helps minimize waiting time.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Sunrise Haven Lodges &mdash; A Safe and Peaceful Place.</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="dining.html">Dining &amp; Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- NON-BLOCKING ADDED TO CART TOAST -->
+  <div class="cart-toast" id="cartToast" role="status" aria-live="polite" hidden>
+    <span class="cart-toast-text" id="cartToastText">Added to cart</span>
+    <button class="cart-toast-action cart-trigger" type="button" data-open-cart aria-controls="cartDrawer" aria-expanded="false" aria-label="Open cart">
+      <svg class="cart-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2.5 4H5.2L7.7 14.5H18.2L20.8 7H5.9" />
+        <circle cx="9.2" cy="19" r="1.5" />
+        <circle cx="17.2" cy="19" r="1.5" />
+      </svg>
+      <span class="cart-badge cart-count">0</span>
+    </button>
+  </div>
+
+  <!-- SIDE CART DRAWER -->
+  <div class="cart-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" aria-hidden="true">
+    <div class="cart-header">
+      <div>
+        <span class="eyebrow" style="margin-bottom: 2px;">Food Order</span>
+        <h2 id="cartDrawerTitle">Your Cart (<span class="cart-count">0</span>)</h2>
+      </div>
+      <button class="btn btn-outline btn-sm" id="cartClose" type="button">Close</button>
+    </div>
+
+    <form class="cart-form" id="cartCheckoutForm">
+      <div class="cart-body">
+        <div class="cart-empty" id="cartEmptyState">
+          <p class="cart-empty-title">Your cart is empty</p>
+          <p>Tap <strong>Add to Order</strong> on any dish to start building your meal.</p>
+        </div>
+
+        <ul class="cart-items" id="cartItems" aria-label="Selected dishes"></ul>
+
+        <div class="cart-clear-row" id="cartClearWrap" hidden>
+          <button class="cart-link-btn" id="cartClearBtn" type="button">Clear cart</button>
+        </div>
+
+        <div class="cart-checkout-fields" id="cartDetails" hidden>
+          <span class="cart-section-label">Order Details</span>
+
+          <div class="form-group">
+            <label for="cartName">Your Name</label>
+            <input type="text" id="cartName" required placeholder="Full name" />
+          </div>
+
+          <div class="form-group">
+            <label for="cartPhone">Phone Number</label>
+            <input type="tel" id="cartPhone" required placeholder="e.g. 097... or +260..." />
+          </div>
+
+          <div class="form-group">
+            <label for="cartService">Service Type</label>
+            <select id="cartService">
+              <option value="Delivery">Local Delivery</option>
+              <option value="Takeout / Pickup">Takeout / Pickup</option>
+              <option value="Dine-In Pre-Order">Dine-In Pre-Order</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="cartLocationGroup">
+            <label for="cartLocation">Delivery Area / Landmark</label>
+            <input type="text" id="cartLocation" placeholder="Street, compound, office, or landmark" />
+          </div>
+
+          <div class="form-group">
+            <label for="cartNotes">Order Notes (Optional)</label>
+            <textarea id="cartNotes" rows="2" placeholder="Drink flavours, sides, spice preference..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <div>
+            <span class="cart-total-label">Total (<span class="cart-count">0</span> items)</span>
+            <span class="cart-total-note">Delivery fee confirmed on WhatsApp</span>
+          </div>
+          <strong class="cart-total-amount cart-total-display">ZMW 0</strong>
+        </div>
+        <p class="form-feedback" id="cartFeedback" hidden></p>
+        <button class="btn btn-primary btn-full" id="cartSubmitBtn" type="submit">
+          Send Order via WhatsApp
+        </button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- Load order matters: SDK -> config -> script.js -> dining-menu.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+  <script src="dining-menu.js"></script>
+</body>
+</html>

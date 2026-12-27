@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#111111" />
+  <title>Menu Manager — Sunrise Haven Lodges</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-page">
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="dining.html" class="brand" aria-label="View live Dining menu">
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="24" cy="24" r="14" fill="#D97706" />
+          <path d="M6 48L24 22L36 38L44 28L58 48H6Z" fill="#111111" />
+          <path d="M22 48L32 36L42 48H22Z" fill="#FAF8F5" />
+          <rect x="6" y="48" width="52" height="3" fill="#111111" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Sunrise Haven Lodges</span>
+          <span class="brand-tagline">Kitchen Menu Manager</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="dining.html" class="btn btn-outline btn-sm">View Menu</a>
+        <button id="signOutBtn" type="button" class="btn btn-primary btn-sm" hidden>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SETUP ERROR (if supabase-config.js isn't filled in yet) -->
+    <section id="configWarning" class="admin-section" hidden>
+      <div class="container">
+        <div class="admin-auth-card">
+          <span class="eyebrow">Setup Required</span>
+          <h1>Connect Supabase First</h1>
+          <p class="admin-muted">
+            Open <code>supabase-config.js</code> and paste your Supabase Project URL and public anon/publishable key, then refresh this page.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OWNER LOGIN VIEW -->
+    <section id="loginView" class="admin-section" hidden>
+      <div class="container">
+        <div class="admin-auth-card">
+          <span class="eyebrow">Owner Access Only</span>
+          <h1>Menu Manager Sign In</h1>
+          <p class="admin-muted">
+            Customers do not need an account to view or order food. Sign in with the lodge owner account to add dishes, upload photos, or update prices.
+          </p>
+
+          <form id="loginForm" class="contact-form">
+            <div class="form-group">
+              <label for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" autocomplete="email" required placeholder="owner@sunrisehaven.com" />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" autocomplete="current-password" required placeholder="Enter password" />
+            </div>
+            <p id="loginError" class="admin-status admin-status-error" role="alert" hidden></p>
+            <button id="loginBtn" type="submit" class="btn btn-primary btn-full">Sign In</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNAUTHORIZED VIEW (signed in, but email not in public.menu_admins) -->
+    <section id="unauthView" class="admin-section" hidden>
+      <div class="container">
+        <div class="admin-auth-card">
+          <span class="eyebrow">Access Restricted</span>
+          <h1>Not Authorized</h1>
+          <p class="admin-muted">
+            You are signed in as <strong id="unauthEmail"></strong>, but this account is not listed in <code>public.menu_admins</code>. Run the SQL insert query for this email in Supabase to grant menu editing access.
+          </p>
+          <button id="unauthSignOut" type="button" class="btn btn-outline btn-full">Sign Out</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OWNER DASHBOARD -->
+    <section id="adminView" class="admin-section" hidden>
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <span class="eyebrow">Signed in as <span id="adminEmail"></span></span>
+            <h1>Manage Dining Menu</h1>
+            <p>Every dish you add, edit, or mark Sold Out updates immediately for guests visiting <strong>dining.html</strong>.</p>
+          </div>
+          <span id="dishCountLabel" class="admin-count-pill">0 dishes</span>
+        </div>
+
+        <p id="adminNotice" class="admin-status" role="status" aria-live="polite" hidden></p>
+
+        <div class="admin-grid">
+          <!-- ADD / EDIT DISH FORM -->
+          <div class="admin-card">
+            <h2 id="formHeading">Add New Dish</h2>
+            <form id="dishForm" class="contact-form">
+              <input type="hidden" id="editingId" value="" />
+
+              <div class="form-group">
+                <label for="dishTitle">Dish Title</label>
+                <input type="text" id="dishTitle" maxlength="80" required placeholder="e.g. Grilled T-Bone & Chips" />
+              </div>
+
+              <div class="admin-form-row">
+                <div class="form-group">
+                  <label for="dishCategory">Category</label>
+                  <select id="dishCategory" required>
+                    <option value="mains">Mains &amp; Grills</option>
+                    <option value="traditional">Traditional</option>
+                    <option value="snacks">Poolside &amp; Snacks</option>
+                    <option value="drinks">Drinks &amp; Bar</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="dishPrice">Price (ZMW)</label>
+                  <input type="number" id="dishPrice" min="0" step="0.01" required placeholder="160" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="dishDesc">Description</label>
+                <textarea id="dishDesc" rows="3" maxlength="320" required placeholder="Short description of sides, preparation, or serving size..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="dishImageInput">Food Photo (Optional)</label>
+                <input type="file" id="dishImageInput" accept="image/*" />
+                <div class="admin-preview-box">
+                  <img id="imagePreview" alt="Selected dish preview" hidden />
+                  <span id="imagePreviewEmpty" class="admin-preview-placeholder">No photo selected (compressed automatically on upload)</span>
+                </div>
+                <button id="clearImageBtn" type="button" class="cart-link-btn" hidden>Remove photo</button>
+              </div>
+
+              <label class="admin-checkbox">
+                <input type="checkbox" id="dishAvailable" checked />
+                <span>Available on customer menu (uncheck to mark Sold Out)</span>
+              </label>
+
+              <div class="admin-form-actions">
+                <button id="saveDishBtn" type="submit" class="btn btn-primary">Add Dish</button>
+                <button id="cancelEditBtn" type="button" class="btn btn-outline" hidden>Cancel Edit</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- EXISTING DISHES LIST -->
+          <div class="admin-list-panel">
+            <h2>Current Dishes</h2>
+            <div id="adminEmptyState" class="cart-empty" hidden>
+              <p class="cart-empty-title">No dishes yet</p>
+              <p>Use the form to upload your first dish to the menu.</p>
+            </div>
+            <ul id="adminDishList" class="admin-dish-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
